@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>林雨薇 — UI 设计师作品集</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+  /* Colors */
+  --warm-canvas:#e8e4dc;
+  --stone-white:#f5f3ef;
+  --cream-paper:#faf9f7;
+  --obsidian-ink:#1a1a1a;
+  --warm-ink:#2d2a26;
+  --muted-ink:#6b6560;
+  --pale-ink:#9a9590;
+  --hairline:#d4d0c8;
+  --warm-border:#c9c4bc;
+  --sage-accent:#8b9a7d;
+  --olive-line:#a8b899;
+  --deep-obsidian:#0d0d0d;
+  --charcoal:#1f1f1f;
+
+  /* Typography */
+  --font-editorial:'Playfair Display',Georgia,serif;
+  --font-body:'Source Serif 4',Georgia,serif;
+  --font-ui:'Inter',sans-serif;
+
+  /* Spacing */
+  --section-gap:160px;
+  --card-padding:32px;
+}
+
+::selection{background:rgba(139,154,125,.25);color:var(--obsidian-ink)}
+html{scroll-behavior:smooth}
+
+body{
+  font-family:var(--font-body);
+  background:var(--warm-canvas);
+  color:var(--obsidian-ink);
+  font-size:18px;
+  line-height:1.6;
+  letter-spacing:.01em;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ── NAVIGATION ── */
+.nav{
+  position:fixed;
+  top:0;left:0;right:0;
+  height:80px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 48px;
+  z-index:100;
+  background:rgba(232,228,220,.92);
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--hairline);
+}
+
+.nav-logo{
+  font-family:var(--font-editorial);
+  font-size:22px;
+  font-weight:500;
+  letter-spacing:-0.01em;
+  color:var(--obsidian-ink);
+  text-decoration:none;
+}
+
+.nav-links{
+  display:flex;
+  gap:40px;
+}
+
+.nav-link{
+  font-family:var(--font-ui);
+  font-size:12px;
+  font-weight:500;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--muted-ink);
+  text-decoration:none;
+  transition:color .2s;
+}
+
+.nav-link:hover{color:var(--obsidian-ink)}
+
+/* ── HERO ── */
+.hero{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  padding:120px 48px 80px;
+  position:relative;
+  overflow:hidden;
+}
+
+.hero::before{
+  content:'';
+  position:absolute;
+  width:600px;height:600px;
+  background:radial-gradient(circle,rgba(168,184,153,.1),transparent 70%);
+  border-radius:50%;
+  filter:blur(120px);
+  right:-200px;top:-200px;
+  pointer-events:none;
+}
+
+.hero-label{
+  font-family:var(--font-ui);
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--sage-accent);
+  margin-bottom:24px;
+}
+
+.hero-title{
+  font-family:var(--font-editorial);
+  font-size:clamp(56px,8vw,96px);
+  font-weight:400;
+  line-height:.95;
+  letter-spacing:-0.02em;
+  color:var(--obsidian-ink);
+  max-width:900px;
+}
+
+.hero-title em{
+  font-style:italic;
+  color:var(--sage-accent);
+}
+
+.hero-subtitle{
+  font-size:20px;
+  line-height:1.6;
+  color:var(--warm-ink);
+  margin-top:32px;
+  max-width:520px;
+}
+
+.hero-cta{
+  display:flex;
+  gap:16px;
+  margin-top:48px;
+}
+
+/* ── BUTTONS ── */
+.btn{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-family:var(--font-ui);
+  font-size:12px;
+  font-weight:500;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  padding:18px 36px;
+  border-radius:9999px;
+  cursor:pointer;
+  text-decoration:none;
+  transition:all .2s;
+  border:none;
+}
+
+.btn-primary{
+  background:var(--cream-paper);
+  color:var(--obsidian-ink);
+  border:1px solid var(--hairline);
+}
+
+.btn-primary:hover{
+  background:var(--stone-white);
+  border-color:var(--warm-border);
+  transform:translateY(-2px);
+}
+
+.btn-secondary{
+  background:transparent;
+  color:var(--obsidian-ink);
+  border:1px solid var(--hairline);
+}
+
+.btn-secondary:hover{
+  background:var(--cream-paper);
+}
+
+/* ── SECTIONS ── */
+.section{
+  padding:var(--section-gap) 48px;
+}
+
+.section-header{
+  margin-bottom:64px;
+}
+
+.section-label{
+  font-family:var(--font-ui);
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--sage-accent);
+  margin-bottom:16px;
+}
+
+.section-title{
+  font-family:var(--font-editorial);
+  font-size:48px;
+  font-weight:400;
+  line-height:1.1;
+  letter-spacing:-0.01em;
+  color:var(--obsidian-ink);
+}
+
+.section-desc{
+  font-size:18px;
+  line-height:1.6;
+  color:var(--muted-ink);
+  margin-top:16px;
+  max-width:600px;
+}
+
+/* ── WORK GRID ── */
+.work-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:32px;
+}
+
+.work-card{
+  background:var(--stone-white);
+  border-radius:24px;
+  overflow:hidden;
+  transition:transform .3s,box-shadow .3s;
+  cursor:pointer;
+}
+
+.work-card:hover{
+  transform:translateY(-8px);
+  box-shadow:0 12px 40px rgba(26,26,26,.08);
+}
+
+.work-card:nth-child(3){
+  grid-column:span 2;
+}
+
+.work-image{
+  width:100%;
+  aspect-ratio:16/10;
+  background:linear-gradient(135deg,var(--cream-paper),var(--warm-canvas));
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  overflow:hidden;
+}
+
+.work-image::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(180deg,transparent 60%,rgba(0,0,0,.03));
+}
+
+.work-placeholder{
+  font-family:var(--font-editorial);
+  font-size:48px;
+  font-style:italic;
+  color:var(--pale-ink);
+  opacity:.5;
+}
+
+.work-info{
+  padding:28px 32px 32px;
+}
+
+.work-category{
+  font-family:var(--font-ui);
+  font-size:11px;
+  font-weight:500;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--sage-accent);
+  margin-bottom:8px;
+}
+
+.work-title{
+  font-family:var(--font-editorial);
+  font-size:28px;
+  font-weight:400;
+  line-height:1.2;
+  color:var(--obsidian-ink);
+  margin-bottom:12px;
+}
+
+.work-desc{
+  font-size:15px;
+  line-height:1.5;
+  color:var(--muted-ink);
+}
+
+/* ── ABOUT ── */
+.about-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:80px;
+  align-items:start;
+}
+
+.about-content{
+  max-width:540px;
+}
+
+.about-text{
+  font-size:20px;
+  line-height:1.7;
+  color:var(--warm-ink);
+  margin-bottom:32px;
+}
+
+.about-text p{
+  margin-bottom:24px;
+}
+
+.about-stats{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:32px;
+  margin-top:48px;
+  padding-top:48px;
+  border-top:1px solid var(--hairline);
+}
+
+.stat-number{
+  font-family:var(--font-editorial);
+  font-size:56px;
+  font-weight:400;
+  line-height:1;
+  color:var(--obsidian-ink);
+  margin-bottom:8px;
+}
+
+.stat-label{
+  font-family:var(--font-ui);
+  font-size:12px;
+  font-weight:500;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--muted-ink);
+}
+
+.about-image{
+  aspect-ratio:4/5;
+  background:linear-gradient(135deg,var(--stone-white),var(--warm-canvas));
+  border-radius:24px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  overflow:hidden;
+}
+
+.about-image::before{
+  content:'';
+  position:absolute;
+  width:200px;height:200px;
+  background:radial-gradient(circle,rgba(139,154,125,.15),transparent 70%);
+  border-radius:50%;
+  filter:blur(60px);
+}
+
+/* ── SERVICES ── */
+.services-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:24px;
+}
+
+.service-card{
+  background:var(--stone-white);
+  border-radius:24px;
+  padding:40px 32px;
+  transition:background .2s;
+}
+
+.service-card:hover{
+  background:var(--cream-paper);
+}
+
+.service-number{
+  font-family:var(--font-editorial);
+  font-size:14px;
+  font-weight:400;
+  color:var(--sage-accent);
+  margin-bottom:24px;
+}
+
+.service-title{
+  font-family:var(--font-editorial);
+  font-size:24px;
+  font-weight:400;
+  color:var(--obsidian-ink);
+  margin-bottom:16px;
+}
+
+.service-desc{
+  font-size:15px;
+  line-height:1.6;
+  color:var(--muted-ink);
+}
+
+/* ── CONTACT ── */
+.contact-section{
+  background:var(--deep-obsidian);
+  padding:120px 48px;
+  position:relative;
+  overflow:hidden;
+}
+
+.contact-section::before{
+  content:'';
+  position:absolute;
+  width:800px;height:800px;
+  background:radial-gradient(circle,rgba(139,154,125,.08),transparent 60%);
+  border-radius:50%;
+  filter:blur(150px);
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-50%);
+}
+
+.contact-content{
+  position:relative;
+  z-index:1;
+  max-width:700px;
+  margin:0 auto;
+  text-align:center;
+}
+
+.contact-label{
+  font-family:var(--font-ui);
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--olive-line);
+  margin-bottom:24px;
+}
+
+.contact-title{
+  font-family:var(--font-editorial);
+  font-size:56px;
+  font-weight:400;
+  line-height:1.1;
+  color:var(--stone-white);
+  margin-bottom:24px;
+}
+
+.contact-desc{
+  font-size:18px;
+  line-height:1.6;
+  color:var(--pale-ink);
+  margin-bottom:48px;
+}
+
+.contact-email{
+  font-family:var(--font-editorial);
+  font-size:32px;
+  font-weight:400;
+  color:var(--stone-white);
+  text-decoration:none;
+  border-bottom:1px solid var(--sage-accent);
+  padding-bottom:4px;
+  transition:color .2s;
+}
+
+.contact-email:hover{
+  color:var(--olive-line);
+}
+
+.contact-social{
+  display:flex;
+  justify-content:center;
+  gap:24px;
+  margin-top:64px;
+}
+
+.social-link{
+  font-family:var(--font-ui);
+  font-size:12px;
+  font-weight:500;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--muted-ink);
+  text-decoration:none;
+  transition:color .2s;
+}
+
+.social-link:hover{
+  color:var(--stone-white);
+}
+
+/* ── FOOTER ── */
+.footer{
+  background:var(--deep-obsidian);
+  padding:32px 48px;
+  border-top:1px solid rgba(255,255,255,.08);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.footer-text{
+  font-family:var(--font-ui);
+  font-size:12px;
+  color:var(--muted-ink);
+}
+
+.footer-links{
+  display:flex;
+  gap:32px;
+}
+
+.footer-link{
+  font-family:var(--font-ui);
+  font-size:12px;
+  font-weight:500;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--muted-ink);
+  text-decoration:none;
+  transition:color .2s;
+}
+
+.footer-link:hover{
+  color:var(--stone-white);
+}
+
+/* ── SCROLL ANIMATIONS ── */
+.fade-in{
+  opacity:0;
+  transform:translateY(30px);
+  transition:opacity .6s cubic-bezier(.22,1,.36,1),transform .6s cubic-bezier(.22,1,.36,1);
+}
+
+.fade-in.visible{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1024px){
+  .work-grid{grid-template-columns:1fr}
+  .work-card:nth-child(3){grid-column:span 1}
+  .about-grid{grid-template-columns:1fr;gap:48px}
+  .services-grid{grid-template-columns:repeat(2,1fr)}
+}
+
+@media(max-width:768px){
+  .nav{padding:0 24px}
+  .nav-links{display:none}
+  .hero{padding:100px 24px 60px}
+  .section{padding:80px 24px}
+  .hero-title{font-size:40px}
+  .section-title{font-size:36px}
+  .contact-section{padding:80px 24px}
+  .contact-title{font-size:36px}
+  .services-grid{grid-template-columns:1fr}
+  .footer{flex-direction:column;gap:16px;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav class="nav">
+  <a href="#" class="nav-logo">林雨薇</a>
+  <div class="nav-links">
+    <a href="#work" class="nav-link">作品</a>
+    <a href="#about" class="nav-link">关于</a>
+    <a href="#services" class="nav-link">服务</a>
+    <a href="#contact" class="nav-link">联系</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-label">UI / UX 设计师</div>
+  <h1 class="hero-title">创造<em>有意义</em>的<br>数字体验</h1>
+  <p class="hero-subtitle">专注于品牌视觉系统、用户界面设计与交互体验。让每一个像素都传递温度与思考。</p>
+  <div class="hero-cta">
+    <a href="#work" class="btn btn-primary">浏览作品</a>
+    <a href="#contact" class="btn btn-secondary">联系我</a>
+  </div>
+</section>
+
+<!-- WORK -->
+<section class="section" id="work">
+  <div class="section-header fade-in">
+    <div class="section-label">精选作品</div>
+    <h2 class="section-title">设计案例</h2>
+    <p class="section-desc">从品牌识别到数字产品，每一个项目都是对细节与体验的追求。</p>
+  </div>
+  
+  <div class="work-grid">
+    <article class="work-card fade-in">
+      <div class="work-image">
+        <span class="work-placeholder">01</span>
+      </div>
+      <div class="work-info">
+        <div class="work-category">品牌设计 / 移动端</div>
+        <h3 class="work-title">茶语 App</h3>
+        <p class="work-desc">为茶文化爱好者打造的沉浸式品茶社区，融合东方美学与现代交互。</p>
+      </div>
+    </article>
+    
+    <article class="work-card fade-in">
+      <div class="work-image">
+        <span class="work-placeholder">02</span>
+      </div>
+      <div class="work-info">
+        <div class="work-category">SaaS / 网页设计</div>
+        <h3 class="work-title">CloudSync 仪表盘</h3>
+        <p class="work-desc">企业级数据同步平台的界面重构，提升复杂信息架构的易用性。</p>
+      </div>
+    </article>
+    
+    <article class="work-card fade-in">
+      <div class="work-image">
+        <span class="work-placeholder">03</span>
+      </div>
+      <div class="work-info">
+        <div class="work-category">电商 / 全案设计</div>
+        <h3 class="work-title">素白家居</h3>
+        <p class="work-desc">北欧极简风格家居品牌的全渠道视觉系统，从线上商城到线下门店的统一体验。</p>
+      </div>
+    </article>
+    
+    <article class="work-card fade-in">
+      <div class="work-image">
+        <span class="work-placeholder">04</span>
+      </div>
+      <div class="work-info">
+        <div class="work-category">金融科技 / 产品设计</div>
+        <h3 class="work-title">WalletPro</h3>
+        <p class="work-desc">智能理财助手的用户体验设计，让财务管理变得简单直观。</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+  <div class="about-grid">
+    <div class="about-content fade-in">
+      <div class="section-label">关于我</div>
+      <h2 class="section-title">设计是<br>解决问题的方式</h2>
+      <div class="about-text">
+        <p>我是林雨薇，一名拥有 8 年经验的 UI/UX 设计师。我相信好的设计不仅要美观，更要能够解决真实的问题。</p>
+        <p>在过去的职业生涯中，我有幸与众多优秀的品牌合作，从初创公司到世界 500 强企业。每一个项目都让我对设计有了更深的理解。</p>
+        <p>当我不在设计的时候，你可能会在咖啡馆里找到我，或者在户外徒步。这些时刻让我保持创造力与好奇心。</p>
+      </div>
+      
+      <div class="about-stats">
+        <div class="stat">
+          <div class="stat-number">8+</div>
+          <div class="stat-label">年设计经验</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">120+</div>
+          <div class="stat-label">完成项目</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">35+</div>
+          <div class="stat-label">合作品牌</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">6</div>
+          <div class="stat-label">设计奖项</div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="about-image fade-in">
+      <span class="work-placeholder">Portrait</span>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section" id="services">
+  <div class="section-header fade-in">
+    <div class="section-label">服务范围</div>
+    <h2 class="section-title">我能为你做什么</h2>
+    <p class="section-desc">从概念到落地，提供全方位的设计解决方案。</p>
+  </div>
+  
+  <div class="services-grid">
+    <div class="service-card fade-in">
+      <div class="service-number">01</div>
+      <h3 class="service-title">品牌视觉系统</h3>
+      <p class="service-desc">Logo 设计、品牌指南、视觉识别系统的构建与规范。</p>
+    </div>
+    
+    <div class="service-card fade-in">
+      <div class="service-number">02</div>
+      <h3 class="service-title">用户界面设计</h3>
+      <p class="service-desc">网站、App、Dashboard 的界面设计与交互原型。</p>
+    </div>
+    
+    <div class="service-card fade-in">
+      <div class="service-number">03</div>
+      <h3 class="service-title">用户体验咨询</h3>
+      <p class="service-desc">用户研究、可用性测试、设计系统搭建与优化。</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="contact-content">
+    <div class="contact-label">开始合作</div>
+    <h2 class="contact-title">有项目想法？<br>让我们聊聊</h2>
+    <p class="contact-desc">无论是全新产品的设计，还是现有产品的优化，我都期待与你探讨可能性。</p>
+    <a href="mailto:hello@linyuwei.design" class="contact-email">hello@linyuwei.design</a>
+    
+    <div class="contact-social">
+      <a href="#" class="social-link">Dribbble</a>
+      <a href="#" class="social-link">Behance</a>
+      <a href="#" class="social-link">LinkedIn</a>
+      <a href="#" class="social-link">Instagram</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-text">© 2025 林雨薇. 保留所有权利.</div>
+  <div class="footer-links">
+    <a href="#" class="footer-link">返回顶部</a>
+  </div>
+</footer>
+
+<!-- SCROLL ANIMATION -->
+<script>
+const observerOptions = {
+  threshold: 0.1,
+  rootMargin: '0px 0px -50px 0px'
+};
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, index) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => {
+        entry.target.classList.add('visible');
+      }, index * 100);
+      observer.unobserve(entry.target);
+    }
+  });
+}, observerOptions);
+
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
